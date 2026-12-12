@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نسق | نظام إدارة البقالة — نسخة تجريبية</title>
+<title>نسق | نظام إدارة البقالة — بقالة الخير (نسخة تجريبية)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/800.css">
@@ -71,19 +71,22 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
 <body>
 <div class="app">
 <aside id="side">
- <div class="brand"><div class="logo">ن</div><div><b>نسق | بقالة</b><small>نظام إدارة البقالة</small></div></div>
+ <div class="brand"><div class="logo">ن</div><div><b>بقالة الخير</b><small>بنظام نسق — فرع المعبيلة</small></div></div>
  <nav id="nav">
   <button class="on" data-v="dash"><i>📊</i>لوحة التحكم</button>
   <button data-v="pos"><i>🛒</i>الكاشير</button>
   <button data-v="stock"><i>📦</i>المخزون</button>
   <button data-v="debt"><i>📒</i>الدفتر والديون</button>
   <button data-v="sup"><i>🚚</i>الموردين</button>
+  <button data-v="sales"><i>🧾</i>سجل الفواتير</button>
+  <button data-v="emp"><i>👥</i>الموظفين والورديات</button>
+  <button data-v="exp"><i>💸</i>المصاريف</button>
   <button data-v="rep"><i>📈</i>التقارير</button>
  </nav>
  <div class="demo">✨ نسخة تجريبية للتجربة<br>جرّب البيع من الكاشير وشوف المخزون والتقارير تتحدّث مباشرة.<br><b>نسق — 93332901</b></div>
 </aside>
 <main>
- <div class="top"><div><button class="btn mb" onclick="side.classList.toggle('on')">☰</button> <h1 id="ttl" style="display:inline">لوحة التحكم</h1><p id="dt"></p></div><span class="pill">👤 المدير — الفرع الرئيسي</span></div>
+ <div class="top"><div><button class="btn mb" onclick="side.classList.toggle('on')">☰</button> <h1 id="ttl" style="display:inline">لوحة التحكم</h1><p id="dt"></p></div><span class="pill">👤 أحمد (المدير) — فرع المعبيلة</span></div>
 
  <section class="view on" id="dash">
   <div class="hint">👋 <b>هذي لوحة التحكم:</b> أول ما تفتح الجوال تشوف مبيعات اليوم، الربح، الديون، والمنتجات اللي قربت تخلص أو قربت صلاحيتها — بدون ما تحسب شي بيدك.</div>
@@ -101,7 +104,7 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
  </section>
 
  <section class="view" id="pos">
-  <div class="hint">🛒 <b>جرّب بنفسك:</b> اضغط على أي منتج (أو اكتب الباركود <b>6291100001</b> واضغط Enter) ← اختار طريقة الدفع ← "إتمام البيع". بتطلع الفاتورة، والمخزون والأرباح تتحدّث لحالها.</div>
+  <div class="hint">🛒 <b>جرّب بنفسك:</b> اضغط على أي منتج (أو اكتب اسم منتج مثل <b>حليب</b>) ← اختار طريقة الدفع ← "إتمام البيع". بتطلع الفاتورة، والمخزون والأرباح تتحدّث لحالها.</div>
   <div class="pos">
    <div class="card">
     <input id="bc" placeholder="🔍 امسح الباركود أو اكتب اسم المنتج…" oninput="drawProds()">
@@ -147,6 +150,19 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
    <div class="card"><h3>طرق الدفع</h3><canvas id="ch3" height="200"></canvas></div>
   </div>
  </section>
+ <section class="view" id="sales">
+  <div class="hint">🧾 <b>كل فاتورة محفوظة:</b> تقدر ترجع لأي فاتورة، تعرف مين الكاشير وطريقة الدفع، وتطبعها من جديد.</div>
+  <div class="card"><h3>فواتير اليوم</h3><table><thead><tr><th>رقم</th><th>الوقت</th><th>الكاشير</th><th>الأصناف</th><th>الدفع</th><th>المبلغ</th></tr></thead><tbody id="slb"></tbody></table></div>
+ </section>
+ <section class="view" id="emp">
+  <div class="hint">👥 <b>الموظفين:</b> كل كاشير له دخول وصلاحيات خاصة، وتعرف مبيعات كل واحد بالوردية، وفرق الصندوق لو فيه نقص.</div>
+  <div class="card"><h3>ورديات اليوم</h3><table><thead><tr><th>الموظف</th><th>الدور</th><th>الوردية</th><th>الفواتير</th><th>المبيعات</th><th>الصندوق</th></tr></thead><tbody id="emb"></tbody></table></div>
+ </section>
+ <section class="view" id="exp">
+  <div class="hint">💸 <b>المصاريف:</b> سجّل الإيجار والكهرباء والرواتب، والنظام يطرحها من الأرباح ويعطيك <b>الربح الصافي الحقيقي</b>.</div>
+  <div class="grid g2"><div class="card"><h3>مصاريف ديسمبر</h3><table><thead><tr><th>البند</th><th>التاريخ</th><th>المبلغ</th></tr></thead><tbody id="exb"></tbody></table></div>
+  <div class="card kpi"><small>إجمالي المصاريف</small><b id="ext" style="color:var(--dn)"></b><br><small>ربح المبيعات</small><b style="color:var(--ac)">1,138.000 ر.ع</b><br><small>الربح الصافي بعد المصاريف</small><b id="exn" style="color:var(--gd)"></b></div></div>
+ </section>
 </main>
 </div>
 <button class="btn gd fab" onclick="demo()">▶ شوف عملية بيع تلقائية</button>
@@ -156,35 +172,61 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
 <script>
 const O=n=>n.toFixed(3)+' ر.ع';
 const P=[
-{id:1,n:'ماء أكوا 1.5ل',e:'💧',c:'مشروبات',p:.150,b:.090,q:240,x:'2027-09',bc:'6291100001'},
-{id:2,n:'حليب المراعي 1ل',e:'🥛',c:'ألبان',p:.550,b:.430,q:18,x:'2026-12-16',bc:'6281007001'},
-{id:3,n:'خبز عربي',e:'🫓',c:'مخبوزات',p:.300,b:.200,q:7,x:'2026-12-14',bc:'6290001002'},
-{id:4,n:'أرز بسمتي 5كغ',e:'🍚',c:'مواد غذائية',p:4.200,b:3.500,q:26,x:'2027-08',bc:'8901001005'},
-{id:5,n:'زيت دوار الشمس 1.8ل',e:'🫗',c:'مواد غذائية',p:1.650,b:1.300,q:31,x:'2027-05',bc:'6291002018'},
-{id:6,n:'بيض 30 حبة',e:'🥚',c:'ألبان',p:1.800,b:1.450,q:12,x:'2026-12-25',bc:'6290300030'},
-{id:7,n:'بيبسي علبة',e:'🥤',c:'مشروبات',p:.200,b:.120,q:180,x:'2027-03',bc:'6290101333'},
-{id:8,n:'شيبس عمان',e:'🍟',c:'سناكات',p:.100,b:.060,q:5,x:'2027-02',bc:'6291003100'},
-{id:9,n:'لبن رايب 2ل',e:'🍶',c:'ألبان',p:1.100,b:.850,q:22,x:'2026-12-15',bc:'6281007222'},
-{id:10,n:'شاي أحمد 100 كيس',e:'🍵',c:'مواد غذائية',p:1.250,b:.950,q:40,x:'2028-01',bc:'0549100100'},
-{id:11,n:'سكر 2كغ',e:'🧂',c:'مواد غذائية',p:.850,b:.650,q:35,x:'2028-06',bc:'6291004002'},
-{id:12,n:'منظف فيري',e:'🧴',c:'منظفات',p:.950,b:.700,q:16,x:'2028-12',bc:'8001090111'},
-{id:13,n:'مناديل فاين',e:'🧻',c:'منظفات',p:.750,b:.550,q:28,x:'2029-01',bc:'6281030111'},
-{id:14,n:'شوكولاتة جالكسي',e:'🍫',c:'سناكات',p:.350,b:.230,q:64,x:'2027-04',bc:'5000159111'},
-{id:15,n:'عصير مزارع 1ل',e:'🧃',c:'مشروبات',p:.600,b:.420,q:3,x:'2027-01',bc:'6291005001'},
-{id:16,n:'جبنة كرافت',e:'🧀',c:'ألبان',p:1.350,b:1.050,q:14,x:'2027-02',bc:'6281026001'}];
-const D=[{n:'أبو سالم',t:'9xxx 1123',d:'أمس',a:12.450},{n:'أم محمد',t:'9xxx 7741',d:'اليوم',a:6.300},{n:'خالد البلوشي',t:'7xxx 2210',d:'قبل 3 أيام',a:18.900},{n:'سعيد الحارثي',t:'9xxx 0094',d:'قبل أسبوع',a:4.150}];
-const S=[{n:'شركة المراعي',i:'ألبان وعصائر',d:'10 ديسمبر',a:142.500,s:'y'},{n:'مزون للمواد الغذائية',i:'أرز، سكر، زيت',d:'8 ديسمبر',a:0,s:'g'},{n:'مخابز الشرق',i:'خبز ومعجنات',d:'اليوم',a:18.000,s:'y'},{n:'الوكيل للمشروبات',i:'مياه وغازيات',d:'5 ديسمبر',a:96.750,s:'r'}];
-let inv=[{id:1048,t:'08:12 م',n:6,p:'كاش',a:4.350},{id:1047,t:'07:58 م',n:2,p:'بطاقة',a:5.850},{id:1046,t:'07:40 م',n:9,p:'دين',a:7.200},{id:1045,t:'07:21 م',n:3,p:'كاش',a:1.150}];
+{id:1,n:'ماء أكوا 1.5ل',e:'💧',c:'مشروبات',p:0.15,b:0.09,q:96,x:'2027-06',bc:'6297624039'},
+{id:2,n:'ماء مسقط 330مل ×12',e:'💧',c:'مشروبات',p:0.9,b:0.62,q:180,x:'2027-03',bc:'6292215279'},
+{id:3,n:'بيبسي علبة',e:'🥤',c:'مشروبات',p:0.2,b:0.12,q:151,x:'2027-03',bc:'6297135241'},
+{id:4,n:'عصير مزارع 1ل',e:'🧃',c:'مشروبات',p:0.6,b:0.42,q:3,x:'2027-03',bc:'6299513358'},
+{id:5,n:'ريد بول',e:'⚡',c:'مشروبات',p:0.55,b:0.38,q:68,x:'2027-03',bc:'6292441955'},
+{id:6,n:'لبن عيران 200مل',e:'🥛',c:'مشروبات',p:0.15,b:0.095,q:125,x:'2028-01',bc:'6292171979'},
+{id:7,n:'حليب المراعي 1ل',e:'🥛',c:'ألبان',p:0.55,b:0.43,q:75,x:'2026-12-15',bc:'6298122250'},
+{id:8,n:'لبن رايب 2ل',e:'🍶',c:'ألبان',p:1.1,b:0.85,q:29,x:'2026-12-14',bc:'6294745328'},
+{id:9,n:'بيض 30 حبة',e:'🥚',c:'ألبان',p:1.8,b:1.45,q:175,x:'2027-03',bc:'6297655194'},
+{id:10,n:'جبنة كرافت',e:'🧀',c:'ألبان',p:1.35,b:1.05,q:26,x:'2027-06',bc:'6291781527'},
+{id:11,n:'زبادي نادك',e:'🥣',c:'ألبان',p:0.25,b:0.17,q:156,x:'2026-12-16',bc:'6295858837'},
+{id:12,n:'زبدة لورباك',e:'🧈',c:'ألبان',p:1.9,b:1.5,q:4,x:'2027-06',bc:'6292976225'},
+{id:13,n:'خبز عربي',e:'🫓',c:'مخبوزات',p:0.3,b:0.2,q:7,x:'2027-09',bc:'6294032085'},
+{id:14,n:'خبز توست',e:'🍞',c:'مخبوزات',p:0.45,b:0.32,q:40,x:'2026-12-14',bc:'6297247794'},
+{id:15,n:'كرواسون 6 حبات',e:'🥐',c:'مخبوزات',p:0.8,b:0.55,q:6,x:'2027-03',bc:'6291999941'},
+{id:16,n:'كيك بالتمر',e:'🍰',c:'مخبوزات',p:0.6,b:0.4,q:172,x:'2027-06',bc:'6299328453'},
+{id:17,n:'أرز بسمتي 5كغ',e:'🍚',c:'مواد غذائية',p:4.2,b:3.5,q:188,x:'2028-01',bc:'6296270514'},
+{id:18,n:'زيت دوار الشمس 1.8ل',e:'🫗',c:'مواد غذائية',p:1.65,b:1.3,q:133,x:'2028-01',bc:'6297066345'},
+{id:19,n:'سكر 2كغ',e:'🧂',c:'مواد غذائية',p:0.85,b:0.65,q:90,x:'2027-06',bc:'6294015985'},
+{id:20,n:'شاي أحمد 100 كيس',e:'🍵',c:'مواد غذائية',p:1.25,b:0.95,q:192,x:'2027-06',bc:'6292373299'},
+{id:21,n:'طحين 2كغ',e:'🌾',c:'مواد غذائية',p:0.7,b:0.52,q:161,x:'2027-09',bc:'6299811335'},
+{id:22,n:'معكرونة',e:'🍝',c:'مواد غذائية',p:0.3,b:0.2,q:140,x:'2027-09',bc:'6298530188'},
+{id:23,n:'تونة قودي',e:'🐟',c:'مواد غذائية',p:0.65,b:0.48,q:87,x:'2027-03',bc:'6292980815'},
+{id:24,n:'صلصة طماطم',e:'🥫',c:'مواد غذائية',p:0.2,b:0.13,q:145,x:'2028-01',bc:'6293767604'},
+{id:25,n:'قهوة عمانية 250غ',e:'☕',c:'مواد غذائية',p:2.4,b:1.8,q:207,x:'2027-09',bc:'6293549877'},
+{id:26,n:'تمر خلاص 1كغ',e:'🌴',c:'مواد غذائية',p:1.5,b:1.05,q:139,x:'2028-01',bc:'6291657788'},
+{id:27,n:'عسل 500غ',e:'🍯',c:'مواد غذائية',p:3.5,b:2.6,q:185,x:'2027-03',bc:'6296263809'},
+{id:28,n:'شيبس عمان',e:'🍟',c:'سناكات',p:0.1,b:0.06,q:5,x:'2027-09',bc:'6299332820'},
+{id:29,n:'شوكولاتة جالكسي',e:'🍫',c:'سناكات',p:0.35,b:0.23,q:162,x:'2028-01',bc:'6292153650'},
+{id:30,n:'بسكويت أوريو',e:'🍪',c:'سناكات',p:0.3,b:0.2,q:37,x:'2027-09',bc:'6298954050'},
+{id:31,n:'مكسرات مشكلة',e:'🥜',c:'سناكات',p:1.2,b:0.85,q:192,x:'2027-03',bc:'6292017864'},
+{id:32,n:'آيس كريم',e:'🍦',c:'سناكات',p:0.4,b:0.26,q:201,x:'2027-09',bc:'6298476611'},
+{id:33,n:'منظف فيري',e:'🧴',c:'منظفات',p:0.95,b:0.7,q:86,x:'2028-01',bc:'6296821782'},
+{id:34,n:'مناديل فاين',e:'🧻',c:'منظفات',p:0.75,b:0.55,q:19,x:'2028-01',bc:'6296963698'},
+{id:35,n:'صابون لوكس',e:'🧼',c:'منظفات',p:0.35,b:0.24,q:57,x:'2027-03',bc:'6299282794'},
+{id:36,n:'مسحوق تايد 3كغ',e:'🧺',c:'منظفات',p:3.2,b:2.5,q:29,x:'2027-06',bc:'6295822307'},
+{id:37,n:'كلوركس 1ل',e:'🧪',c:'منظفات',p:0.65,b:0.45,q:47,x:'2027-06',bc:'6297675615'},
+{id:38,n:'طماطم 1كغ',e:'🍅',c:'خضار وفواكه',p:0.45,b:0.3,q:114,x:'2028-01',bc:'6292351929'},
+{id:39,n:'بصل 1كغ',e:'🧅',c:'خضار وفواكه',p:0.35,b:0.22,q:56,x:'2028-01',bc:'6297738472'},
+{id:40,n:'موز 1كغ',e:'🍌',c:'خضار وفواكه',p:0.55,b:0.38,q:154,x:'2026-12-15',bc:'6293297239'},
+{id:41,n:'تفاح 1كغ',e:'🍎',c:'خضار وفواكه',p:0.9,b:0.65,q:124,x:'2027-09',bc:'6297967519'},
+{id:42,n:'بطاطس 1كغ',e:'🥔',c:'خضار وفواكه',p:0.4,b:0.27,q:105,x:'2028-01',bc:'6294871367'}];
+const D=[{n:'أبو سالم',t:'9221 1123',d:'أمس',a:12.45},{n:'أم محمد',t:'9xxx 7741',d:'اليوم',a:6.3},{n:'خالد البلوشي',t:'7xxx 2210',d:'قبل 3 أيام',a:18.9},{n:'سعيد الحارثي',t:'9xxx 0094',d:'قبل أسبوع',a:4.15},{n:'ناصر الهنائي',t:'9xxx 5512',d:'اليوم',a:9.75},{n:'أم عبدالله',t:'7xxx 8830',d:'قبل يومين',a:3.2},{n:'سالم الكلباني',t:'9xxx 4419',d:'قبل 5 أيام',a:22.6},{n:'محمد الراشدي',t:'9xxx 1276',d:'أمس',a:7.05}];
+const S=[{n:'شركة المراعي',i:'ألبان وعصائر',d:'10 ديسمبر',a:142.5,s:'y'},{n:'مزون للمواد الغذائية',i:'أرز، سكر، زيت، طحين',d:'8 ديسمبر',a:0,s:'g'},{n:'مخابز الشرق',i:'خبز ومعجنات',d:'اليوم',a:18.0,s:'y'},{n:'الوكيل للمشروبات',i:'مياه وغازيات',d:'5 ديسمبر',a:96.75,s:'r'},{n:'سوق الموالح المركزي',i:'خضار وفواكه',d:'أمس',a:34.2,s:'y'},{n:'خيمي للتجارة',i:'منظفات',d:'1 ديسمبر',a:0,s:'g'},{n:'مصنع حلويات عمان',i:'سناكات وشوكولاتة',d:'3 ديسمبر',a:57.3,s:'r'}];
+let inv=[{id:1048,t:'08:12 م',n:3,p:'كاش',a:2.885},{id:1047,t:'07:56 م',n:11,p:'كاش',a:0.57},{id:1046,t:'07:42 م',n:5,p:'بطاقة',a:0.458},{id:1045,t:'07:20 م',n:9,p:'بطاقة',a:8.998},{id:1044,t:'07:01 م',n:3,p:'بطاقة',a:12.515},{id:1043,t:'06:51 م',n:8,p:'بطاقة',a:11.65},{id:1042,t:'06:30 م',n:7,p:'كاش',a:5.957},{id:1041,t:'06:06 م',n:11,p:'كاش',a:1.278},{id:1040,t:'05:55 م',n:4,p:'كاش',a:2.688},{id:1039,t:'05:36 م',n:10,p:'كاش',a:1.844},{id:1038,t:'05:23 م',n:9,p:'كاش',a:13.78},{id:1037,t:'05:14 م',n:2,p:'كاش',a:9.058},{id:1036,t:'05:01 م',n:11,p:'بطاقة',a:13.872},{id:1035,t:'04:41 م',n:8,p:'كاش',a:2.026},{id:1034,t:'04:17 م',n:8,p:'كاش',a:7.222},{id:1033,t:'04:06 م',n:3,p:'كاش',a:10.97},{id:1032,t:'03:49 م',n:8,p:'بطاقة',a:2.676},{id:1031,t:'03:40 م',n:4,p:'دين',a:5.501},{id:1030,t:'03:14 م',n:1,p:'دين',a:4.603},{id:1029,t:'03:03 م',n:12,p:'بطاقة',a:7.709},{id:1028,t:'02:49 م',n:6,p:'كاش',a:7.91},{id:1027,t:'02:24 م',n:6,p:'بطاقة',a:3.545},{id:1026,t:'02:09 م',n:13,p:'كاش',a:11.938},{id:1025,t:'01:53 م',n:4,p:'دين',a:7.348},{id:1024,t:'01:44 م',n:1,p:'بطاقة',a:7.059},{id:1023,t:'01:29 م',n:12,p:'دين',a:13.887},{id:1022,t:'01:06 م',n:13,p:'بطاقة',a:14.331},{id:1021,t:'12:46 م',n:2,p:'كاش',a:1.84}];
 let sales=186.4,cnt=54,profit=41.7,cart=[],cat='الكل',pm='كاش';
 const $=i=>document.getElementById(i);
 $('dt').textContent=new Date().toLocaleDateString('ar-OM',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const titles={dash:'لوحة التحكم',pos:'الكاشير',stock:'المخزون',debt:'الدفتر والديون',sup:'الموردين',rep:'التقارير'};
+const titles={dash:'لوحة التحكم',pos:'الكاشير',stock:'المخزون',debt:'الدفتر والديون',sup:'الموردين',rep:'التقارير',sales:'سجل الفواتير',emp:'الموظفين والورديات',exp:'المصاريف'};
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==b.dataset.v));$('ttl').textContent=titles[b.dataset.v];side.classList.remove('on')};
 function days(x){return Math.round((new Date(x)-new Date())/864e5)}
 function status(p){const d=days(p.x);if(p.q<=8)return['r','قارب يخلص'];if(d<=4)return['y','صلاحية قريبة'];return['g','متوفر']}
 function dash(){$('k1').textContent=O(sales);$('k2').textContent=cnt;$('k3').textContent=O(profit);$('k4').textContent=O(D.reduce((s,d)=>s+d.a,0));
 $('alerts').innerHTML=P.filter(p=>status(p)[0]!='g').map(p=>{const s=status(p);return`<div class="alert">${p.e}<div style="flex:1"><b>${p.n}</b><br><small style="color:var(--mu)">${s[0]=='r'?'باقي '+p.q+' فقط — اطلب من المورد':'تنتهي '+p.x}</small></div><span class="tag ${s[0]}">${s[1]}</span></div>`}).join('');
-$('inv').innerHTML=inv.slice(0,6).map(i=>`<tr><td>#${i.id}</td><td>${i.t}</td><td>${i.n}</td><td>${i.p}</td><td><b>${O(i.a)}</b></td></tr>`).join('')}
+$('inv').innerHTML=inv.slice(0,10).map(i=>`<tr><td>#${i.id}</td><td>${i.t}</td><td>${i.n}</td><td>${i.p}</td><td><b>${O(i.a)}</b></td></tr>`).join('')}
 function drawCats(){const c=['الكل',...new Set(P.map(p=>p.c))];$('cats').innerHTML=c.map(x=>`<button class="${x==cat?'on':''}" onclick="cat='${x}';drawCats();drawProds()">${x}</button>`).join('')}
 function drawProds(){const q=$('bc').value.trim();$('prods').innerHTML=P.filter(p=>(cat=='الكل'||p.c==cat)&&(!q||p.n.includes(q)||p.bc.includes(q))).map(p=>`<button class="prod" onclick="add(${p.id})"><div class="e">${p.e}</div><b>${p.n}</b><span>${p.p.toFixed(3)}</span><small>متوفر: ${p.q}</small></button>`).join('')}
 $('bc').onkeydown=e=>{if(e.key=='Enter'){const p=P.find(p=>p.bc==$('bc').value.trim());if(p){add(p.id);$('bc').value='';drawProds()}}};
@@ -198,8 +240,8 @@ $('cus').innerHTML=D.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('')
 function checkout(){if(!cart.length)return toast('الفاتورة فاضية');const t=total(),id=inv[0].id+1,now=new Date().toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'});let pr=0;
 const rows=cart.map(c=>{const p=P.find(x=>x.id==c.id);p.q-=c.k;pr+=(p.p-p.b)*c.k;return`<tr><td>${p.n}</td><td>${c.k}</td><td>${(p.p*c.k).toFixed(3)}</td></tr>`}).join('');
 sales+=t;cnt++;profit+=pr;inv.unshift({id,t:now,n:cart.reduce((s,c)=>s+c.k,0),p:pm,a:t});if(pm=='دين'){const d=D[$('cus').value];d.a+=t;d.d='اليوم'}
-$('rc').innerHTML=`<h4>🛒 بقالة النموذج</h4><div class="c">فاتورة #${id} — ${now}<br>الدفع: ${pm}</div><table><tr><th>الصنف</th><th>ك</th><th>المبلغ</th></tr>${rows}</table><h4 style="margin-top:10px">الإجمالي: ${O(t)}</h4><div class="c" style="margin-top:8px">شكرًا لزيارتكم 🌟<br><small>نظام نسق — 93332901</small></div>`;
-$('md').classList.add('on');cart=[];drawCart();drawProds();dash();stock();debt();toast('✔ تم البيع وتحديث المخزون')}
+$('rc').innerHTML=`<h4>🛒 بقالة الخير</h4><div class="c">المعبيلة — 9xxx xxxx</div><div class="c">فاتورة #${id} — ${now}<br>الدفع: ${pm}</div><table><tr><th>الصنف</th><th>ك</th><th>المبلغ</th></tr>${rows}</table><h4 style="margin-top:10px">الإجمالي: ${O(t)}</h4><div class="c" style="margin-top:8px">شكرًا لزيارتكم 🌟<br><small>نظام نسق — 93332901</small></div>`;
+$('md').classList.add('on');cart=[];drawCart();drawProds();dash();stock();debt();sl();toast('✔ تم البيع وتحديث المخزون')}
 function stock(){$('stb').innerHTML=P.map(p=>{const s=status(p);return`<tr><td>${p.e} ${p.n}</td><td>${p.bc}</td><td><b>${p.q}</b></td><td>${p.b.toFixed(3)}</td><td>${p.p.toFixed(3)}</td><td>${p.x}</td><td><span class="tag ${s[0]}">${s[1]}</span></td></tr>`}).join('')}
 function debt(){$('dbt').innerHTML=D.map((d,i)=>`<tr><td><b>${d.n}</b></td><td>${d.t}</td><td>${d.d}</td><td style="color:var(--dn);font-weight:800">${O(d.a)}</td><td><button class="btn" onclick="D[${i}].a=0;debt();dash();toast('تم تسجيل السداد')">✔ سداد</button> <button class="btn" onclick="toast('تم إرسال تذكير واتساب للزبون')">💬 تذكير</button></td></tr>`).join('')}
 $('spb').innerHTML=S.map(s=>`<tr><td><b>${s.n}</b></td><td>${s.i}</td><td>${s.d}</td><td>${O(s.a)}</td><td><span class="tag ${s.s}">${s.s=='g'?'مسدّد':s.s=='y'?'مستحق قريبًا':'متأخر'}</span></td></tr>`).join('');
@@ -209,6 +251,12 @@ new Chart($('ch1'),{type:'bar',data:{labels:['الأحد','الاثنين','ال
 new Chart($('ch2'),{type:'bar',data:{labels:['مواد غذائية','مشروبات','ألبان','سناكات','منظفات','مخبوزات'],datasets:[{data:[1640,1120,980,520,380,222],backgroundColor:['#00BEAA','#F5BE28','#18a7ff','#ff8a5c','#9b7bff','#2fd17a'],borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
 new Chart($('ch3'),{type:'doughnut',data:{labels:['كاش','بطاقة','دين'],datasets:[{data:[58,31,11],backgroundColor:['#00BEAA','#F5BE28','#ff5d6c'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});
 
+
+const E=[['أحمد (المدير)','مدير','8 ص – 4 م',0,0,'—'],['راجو','كاشير','8 ص – 4 م',31,96.420,'<span class="tag g">مطابق</span>'],['محمد علي','كاشير','4 م – 12 ص',24,89.980,'<span class="tag g">مطابق</span>'],['سونيل','عامل مخزن','6 ص – 2 م',0,0,'—'],['كريم','توصيل','4 م – 12 ص',9,0,'<span class="tag y">9 طلبات توصيل</span>']];
+$('emb').innerHTML=E.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]||'—'}</td><td>${e[4]?O(e[4]):'—'}</td><td>${e[5]}</td></tr>`).join('');
+const X=[['إيجار المحل','1 ديسمبر',350],['رواتب الموظفين','1 ديسمبر',420],['كهرباء وماء','5 ديسمبر',86.4],['إنترنت','5 ديسمبر',22],['أكياس وتغليف','9 ديسمبر',15.5],['صيانة الثلاجات','10 ديسمبر',28]];
+const xt=X.reduce((s,x)=>s+x[2],0);$('exb').innerHTML=X.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${O(x[2])}</td></tr>`).join('');$('ext').textContent=O(xt);$('exn').textContent=O(1138-xt);
+function sl(){$('slb').innerHTML=inv.map((i,k)=>`<tr><td>#${i.id}</td><td>${i.t}</td><td>${k%2?'محمد علي':'راجو'}</td><td>${i.n}</td><td>${i.p}</td><td><b>${O(i.a)}</b></td></tr>`).join('')}
 const T=[['🛒','أهلًا في نظام نسق للبقالة','هذي نسخة تجريبية تقدر تجربها بنفسك. خلّنا نوريك بسرعة وش يسوي لك النظام.'],
 ['⚡','كاشير سريع','بيع بالباركود أو بضغطة، كاش أو بطاقة أو دين، والفاتورة تطلع فورًا.'],
 ['📦','مخزون يحسب نفسه','كل منتج ينباع ينقص من المخزون تلقائيًا، وينبّهك قبل ما يخلص أو تخلص صلاحيته.'],
@@ -220,7 +268,7 @@ function endTour(){$('tour').style.display='none';go('pos')}
 function go(v){document.querySelector(`nav button[data-v=${v}]`).click()}
 const sleep=m=>new Promise(r=>setTimeout(r,m));
 async function demo(){go('pos');cart=[];drawCart();toast('▶ عرض تلقائي: زبون يشتري…');for(const id of [1,1,2,4,14]){await sleep(650);add(id)}await sleep(900);checkout();await sleep(2600);$('md').classList.remove('on');go('stock');toast('📦 شوف المخزون نقص تلقائيًا');await sleep(3000);go('dash');toast('📊 والمبيعات والأرباح زادت')}
-drawT();
+drawT();sl();
 dash();drawCats();drawProds();drawCart();stock();debt();
 </script>
 </body>
