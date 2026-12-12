@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/800.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="chart.js"></script>
 <style>
 :root{--bg:#081226;--s1:#0d1a33;--s2:#13223f;--ln:#20335a;--tx:#eef3fb;--mu:#8fa0bf;--ac:#00BEAA;--gd:#F5BE28;--dn:#ff5d6c;--ok:#2fd17a;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -246,11 +246,6 @@ function stock(){$('stb').innerHTML=P.map(p=>{const s=status(p);return`<tr><td>$
 function debt(){$('dbt').innerHTML=D.map((d,i)=>`<tr><td><b>${d.n}</b></td><td>${d.t}</td><td>${d.d}</td><td style="color:var(--dn);font-weight:800">${O(d.a)}</td><td><button class="btn" onclick="D[${i}].a=0;debt();dash();toast('تم تسجيل السداد')">✔ سداد</button> <button class="btn" onclick="toast('تم إرسال تذكير واتساب للزبون')">💬 تذكير</button></td></tr>`).join('')}
 $('spb').innerHTML=S.map(s=>`<tr><td><b>${s.n}</b></td><td>${s.i}</td><td>${s.d}</td><td>${O(s.a)}</td><td><span class="tag ${s.s}">${s.s=='g'?'مسدّد':s.s=='y'?'مستحق قريبًا':'متأخر'}</span></td></tr>`).join('');
 function toast(m){const t=$('tst');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',2200)}
-Chart.defaults.color='#8fa0bf';Chart.defaults.font.family='Cairo';Chart.defaults.borderColor='#20335a';
-new Chart($('ch1'),{type:'bar',data:{labels:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],datasets:[{data:[152,141,168,159,214,236,186],backgroundColor:'#00BEAA',borderRadius:6}]},options:{plugins:{legend:{display:false}}}});
-new Chart($('ch2'),{type:'bar',data:{labels:['مواد غذائية','مشروبات','ألبان','سناكات','منظفات','مخبوزات'],datasets:[{data:[1640,1120,980,520,380,222],backgroundColor:['#00BEAA','#F5BE28','#18a7ff','#ff8a5c','#9b7bff','#2fd17a'],borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
-new Chart($('ch3'),{type:'doughnut',data:{labels:['كاش','بطاقة','دين'],datasets:[{data:[58,31,11],backgroundColor:['#00BEAA','#F5BE28','#ff5d6c'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});
-
 
 const E=[['أحمد (المدير)','مدير','8 ص – 4 م',0,0,'—'],['راجو','كاشير','8 ص – 4 م',31,96.420,'<span class="tag g">مطابق</span>'],['محمد علي','كاشير','4 م – 12 ص',24,89.980,'<span class="tag g">مطابق</span>'],['سونيل','عامل مخزن','6 ص – 2 م',0,0,'—'],['كريم','توصيل','4 م – 12 ص',9,0,'<span class="tag y">9 طلبات توصيل</span>']];
 $('emb').innerHTML=E.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]||'—'}</td><td>${e[4]?O(e[4]):'—'}</td><td>${e[5]}</td></tr>`).join('');
@@ -269,6 +264,10 @@ function go(v){document.querySelector(`nav button[data-v=${v}]`).click()}
 const sleep=m=>new Promise(r=>setTimeout(r,m));
 async function demo(){go('pos');cart=[];drawCart();toast('▶ عرض تلقائي: زبون يشتري…');for(const id of [1,1,2,4,14]){await sleep(650);add(id)}await sleep(900);checkout();await sleep(2600);$('md').classList.remove('on');go('stock');toast('📦 شوف المخزون نقص تلقائيًا');await sleep(3000);go('dash');toast('📊 والمبيعات والأرباح زادت')}
 drawT();sl();
+try{Chart.defaults.color='#8fa0bf';Chart.defaults.font.family='Cairo';Chart.defaults.borderColor='#20335a';
+new Chart($('ch1'),{type:'bar',data:{labels:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],datasets:[{data:[152,141,168,159,214,236,186],backgroundColor:'#00BEAA',borderRadius:6}]},options:{plugins:{legend:{display:false}}}});
+new Chart($('ch2'),{type:'bar',data:{labels:['مواد غذائية','مشروبات','ألبان','سناكات','منظفات','مخبوزات'],datasets:[{data:[1640,1120,980,520,380,222],backgroundColor:['#00BEAA','#F5BE28','#18a7ff','#ff8a5c','#9b7bff','#2fd17a'],borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
+new Chart($('ch3'),{type:'doughnut',data:{labels:['كاش','بطاقة','دين'],datasets:[{data:[58,31,11],backgroundColor:['#00BEAA','#F5BE28','#ff5d6c'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});}catch(e){console.log('chart',e)}
 dash();drawCats();drawProds();drawCart();stock();debt();
 </script>
 </body>
